@@ -1,5 +1,5 @@
 use aochelpers::get_everybodycodes_input;
-use std::{error::Error, thread::panicking};
+use std::{error::Error};
 
 fn main() -> Result<(), Box<dyn Error>> {
     let data: Vec<usize> = get_everybodycodes_input(16,2025,1)?

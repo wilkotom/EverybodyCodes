@@ -1,5 +1,5 @@
 **/input.txt
 **/target
 **/.DS_Store
-**/Coargo.lock
+**/Cargo.lock
 **/.vscode
