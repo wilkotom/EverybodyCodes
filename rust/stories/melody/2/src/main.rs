@@ -1,12 +1,8 @@
-use std::{collections::HashSet, error::Error, fmt};
+use std::{collections::HashSet, error::Error};
 
 use aochelpers::{Coordinate, Direction, Rectangle, get_everybodycodes_input};
 
 const DIRECTIONS: [Direction; 4] = [Direction::North, Direction::East, Direction::South, Direction::West];
-const DIRECTIONS3: [Direction; 12] = [Direction::North, Direction::North,Direction::North,
-                                Direction::East, Direction::East, Direction::East,
-                                Direction::South,Direction::South,Direction::South,
-                                Direction::West,Direction::West,Direction::West];
 
 fn main() -> Result<(), Box<dyn Error>>{
     if let Ok((start, goals)) = parse_data(&get_everybodycodes_input(2, 3, 1)?) {
@@ -34,8 +30,8 @@ fn parse_data(data: &str) -> Result<(Coordinate<i32>, Vec<Coordinate<i32>>), Box
             }
         }
     }
-    if start.is_some() {
-        Ok((start.unwrap(),bones))
+    if let Some(start) = start {
+        Ok((start, bones))
     } else {
         Err("No Start Point".into())
     }
@@ -121,37 +117,7 @@ fn fill_unreachable_squares(position: &Coordinate<i32>, grid: &mut HashSet<Coord
     }
 }
 
-
-
-fn fill_unreachable_squares_old(position: &Coordinate<i32>, grid: &mut HashSet<Coordinate<i32>>, bones: &[Coordinate<i32>]) {
-    let min_x = grid.iter().map(|c| c.x).min().unwrap_or_default() -1;
-    let max_x = grid.iter().map(|c| c.x).max().unwrap_or_default() +1;
-
-    let min_y = grid.iter().map(|c| c.y).min().unwrap_or_default() -1;
-    let max_y = grid.iter().map(|c| c.y).max().unwrap_or_default() +1;
-   
-    let bounding_box = Rectangle::new(Coordinate { x: min_x, y: min_y }, Coordinate { x: max_x, y: max_y });
-    let mut visited = bones.iter().copied().collect::<HashSet<_>>();
-    visited.insert(*position);
-    grid.iter().for_each(|c| {visited.insert(*c);});
-    let mut unvisited = vec![Coordinate{x: min_x, y: min_y}];
-    while let Some(loc) = unvisited.pop() {
-        visited.insert(loc);
-        for neighbour in loc.neighbours().filter(|n| !visited.contains(&n) && bounding_box.contains(&n)) {
-            unvisited.push(neighbour);
-        }
-    }
-    for x in min_x..=max_x {
-        for y in min_y ..=max_y {
-            if !visited.contains(&Coordinate { x, y}) {
-                grid.insert(Coordinate { x, y});
-            }
-        }
-    }
-}
-
-
-
+#[cfg(test)]
 mod tests {
     use super ::*;
 

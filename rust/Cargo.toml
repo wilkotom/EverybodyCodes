@@ -46,5 +46,11 @@ members = [
   "2025/day18",
   "2025/day19",
   "2025/day20",
+  "stories/melody/1",
+  "stories/melody/2",
+  "stories/melody/3",
+  "stories/atelier/1",
+  "stories/atelier/2",
+  "stories/atelier/3",
     ]
 resolver = "2"
