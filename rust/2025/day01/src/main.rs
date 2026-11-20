@@ -22,7 +22,7 @@ fn main() -> Result<(), Box<dyn Error>>{
     Ok(())
 }
 
-fn parse_data<'a>(data: &'a str) -> Result<(Vec<&'a str>, Vec<Step>), Box<dyn Error>> {
+fn parse_data(data: &str) -> Result<(Vec<&str>, Vec<Step>), Box<dyn Error>> {
     let mut sections = data.split("\n\n");
     let names = sections.next().unwrap_or_default().split(",").collect();
     let steps = sections.next().expect("No Directions section")

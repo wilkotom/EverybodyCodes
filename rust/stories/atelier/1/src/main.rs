@@ -105,15 +105,15 @@ fn part3_seq(nums: &[i32]) -> i32 {
 
 
 fn part1(lines: &[Vec<i32>]) -> i32 {
-    lines.iter().map(|l| part1_seq(&l)).sum()
+    lines.iter().map(|l| part1_seq(l)).sum()
 }
 
 fn part2(lines: &[Vec<i32>]) -> i32 {
-    lines.iter().map(|l| part2_seq(&l)).sum()
+    lines.iter().map(|l| part2_seq(l)).sum()
 }
 
 fn part3(lines: &[Vec<i32>]) -> i32 {
-    lines.iter().map(|l| part3_seq(&l)).sum()
+    lines.iter().map(|l| part3_seq(l)).sum()
 }
 
 fn parse_data(in_data: &str) -> Vec<Vec<i32>> {

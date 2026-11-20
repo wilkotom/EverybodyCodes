@@ -38,11 +38,7 @@ fn part1(start_pos: &[Coordinate<usize>], end_pos: &Coordinate<usize>, grid: &Ha
 
             if let Some(step_height) = grid.get(&next_square) {
                 let current_height = grid.get(&current_square.item).unwrap();
-                let mut next_cost = if current_height <= step_height {
-                   step_height - current_height
-                } else {
-                    current_height - step_height
-                };
+                let mut next_cost = step_height.abs_diff(*current_height);
                 if next_cost > 5 {
                     next_cost = 10-next_cost;
                 }
