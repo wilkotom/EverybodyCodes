@@ -5,7 +5,7 @@ use aochelpers::{Coordinate, Direction::{East, North, South, West}, ScoredItem, 
 
 fn main() -> Result<(), Box<dyn Error>> {
     let grid: HashMap<Coordinate<i32>, char> = parse_data(&get_everybodycodes_input(14, 2026, 1)?);
-    println!("{}", part1(&grid).values().sum::<usize>());
+    println!("Part 1:{}", part1(&grid).values().sum::<usize>());
     let grid: HashMap<Coordinate<i32>, char> = parse_data(&get_everybodycodes_input(14, 2026, 2)?);
     let join_costs: HashMap<(char, char), usize> = part1(&grid);
     println!("Part 2 {}",part2(&join_costs));
@@ -30,7 +30,7 @@ fn parse_data(data: &str) -> HashMap<Coordinate<i32>,char> {
 }
 
 fn part3(border_counts: &HashMap<(char, char), usize>) -> usize {
-    let all_parts = border_counts.keys().flat_map(|(k1, k2)| [*k1, *k2]).collect::<Vec<_>>();
+    let all_parts = border_counts.keys().flat_map(|(k1, k2)| [*k1, *k2]).collect::<HashSet<_>>();
     let mut best = usize::MAX;
     for pair in all_parts.iter().filter(|c| c != && ' ').combinations(2) {
         let mut new_counts = border_counts.clone();
@@ -39,7 +39,6 @@ fn part3(border_counts: &HashMap<(char, char), usize>) -> usize {
                 *v =0;
             }
         }
-        println!("Attempt to zero-cost {:?}", pair);
         best = best.min(part2(&new_counts));
     }
 
@@ -73,51 +72,6 @@ fn part2(border_counts: &HashMap<(char, char), usize>) -> usize {
     }
     cost
 }
-fn part2_bad(border_counts: &HashMap<(char, char), usize>) -> usize {
-
-    let mut unprocessed = BinaryHeap::new();
-    let starting_state = ScoredItem{cost: 0, item: " ".to_string()};
-    let all_parts = border_counts.keys().flat_map(|(k1, k2)| [*k1, *k2]).collect::<HashSet<_>>();
-    println!("All Parts: {:?}", all_parts);
-    let mut seen_scores: HashMap<String, usize> = HashMap::new();
-    unprocessed.push(starting_state);
-    while let Some(candidate) = unprocessed.pop() {
-        // println!("{:?}", candidate);
-        if all_parts.iter().all(|&c| candidate.item.contains(c)) {
-            return  candidate.cost;
-        }
-        if let Some(&best_score) = seen_scores.get(&candidate.item) && best_score <= candidate.cost {
-            continue;
-        }
-        seen_scores.insert(candidate.item.clone(), candidate.cost);
-        println!("{:?}", all_parts.iter().filter(|&&c| !candidate.item.contains(c)).collect::<Vec<_>>());
-        for next_part in all_parts.iter().filter(|&&c| !candidate.item.contains(c)) {
-            // println!("Next: {}", next_part);
-            for join_to_part in candidate.item.chars() {
-                let mut next_candidate = candidate.item.chars().collect::<Vec<_>>();
-                next_candidate.push(*next_part);
-                next_candidate.sort();
-                let next_candidate_str = next_candidate.iter().collect::<String>();
-                if let Some(&cost) = border_counts.get(&(*next_part, join_to_part)) {
-                    let previous_best = seen_scores.get(&next_candidate_str).unwrap_or(&usize::MAX);
-                    if  cost + candidate.cost < *previous_best {
-                        unprocessed.push(ScoredItem { cost: cost + candidate.cost, item: next_candidate_str });
-                    } 
-                } else if let Some(&cost) = border_counts.get(&(join_to_part, *next_part)) {
-                    let previous_best = seen_scores.get(&next_candidate_str).unwrap_or(&usize::MAX);
-                    if  cost + candidate.cost < *previous_best {
-                        unprocessed.push(ScoredItem { cost: cost + candidate.cost, item: next_candidate_str });
-                    } 
-                }
-            }
-
-        }
-
-    }
-
-    0
-}
-
 
 fn part1(grid: &HashMap<Coordinate<i32>,char>) -> HashMap<(char, char), usize> {
     let mut border_counts: HashMap<(char, char), usize> = HashMap::new();

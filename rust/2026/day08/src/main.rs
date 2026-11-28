@@ -162,6 +162,6 @@ mod tests {
     #[test]
     fn test_p3() {
         let map = parse_data(P1TESTDATA);
-        assert_eq(part3(map),899889);
+        assert_eq!(part3(map),899889);
     }
 }
